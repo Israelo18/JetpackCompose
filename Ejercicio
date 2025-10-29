@@ -62,14 +62,20 @@ fun DisplayContent(modifier: Modifier = Modifier) {
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         InitialTextField(textField.value, { textField.value = it })
         Spacer(modifier = Modifier.height(16.dp))
-        MediumButton(tf = textField.value, ts = textString)
+        MediumButton(onEvento = {
+            if(textField.value.isEmpty()) {
+                textString = ""
+            } else {
+                textString = "Hello " +  textField.value
+            }
+        })
         Spacer(modifier = Modifier.height(16.dp))
-        FinalText(tf = textField.value, ts = textString)
+        FinalText(textField.value, textString)
     }
 }
 
 @Composable
-fun InitialTextField(valor: String, onEvento: (String) -> Unit {
+fun InitialTextField(valor: String, onEvento: (String) -> Unit) {
     TextField(
         value = valor,
         modifier = Modifier.fillMaxWidth(),
@@ -84,15 +90,9 @@ fun InitialTextField(valor: String, onEvento: (String) -> Unit {
 }
 
 @Composable
-fun MediumButton(tf: String, ts: String) {
+fun MediumButton(onEvento: () -> Unit) {
     Button(
-        onClick = {
-            if(tf.isEmpty()) {
-                ts = ""
-            } else {
-                ts = "Hello " +  tf
-            }
-        },
+        onClick = onEvento,
         modifier = Modifier.fillMaxWidth()
     ) {
         Text("click")
@@ -102,9 +102,9 @@ fun MediumButton(tf: String, ts: String) {
 @Composable
 fun FinalText(tf: String, ts: String) {
     Text(
-        text = if(textString.isEmpty()) "Abc" else textString,
+        text = if(ts.isEmpty()) "Abc" else ts,
         style = MaterialTheme.typography.bodyLarge,
-        color = if(textString.isEmpty()) Color.Gray else Color.Black
+        color = if(ts.isEmpty()) Color.Gray else Color.Black
     )
 }
 
