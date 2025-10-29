@@ -70,7 +70,7 @@ fun DisplayContent(modifier: Modifier = Modifier) {
             }
         })
         Spacer(modifier = Modifier.height(16.dp))
-        FinalText(textField.value, textString)
+        FinalText(valor = textString)
     }
 }
 
@@ -100,11 +100,11 @@ fun MediumButton(onEvento: () -> Unit) {
 }
 
 @Composable
-fun FinalText(tf: String, ts: String) {
+fun FinalText(valor: String) {
     Text(
-        text = if(ts.isEmpty()) "Abc" else ts,
+        text = if(valor.isEmpty()) "Abc" else valor,
         style = MaterialTheme.typography.bodyLarge,
-        color = if(ts.isEmpty()) Color.Gray else Color.Black
+        color = if(valor.isEmpty()) Color.Gray else Color.Black
     )
 }
 
